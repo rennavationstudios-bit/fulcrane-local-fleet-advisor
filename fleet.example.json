@@ -1,0 +1,21 @@
+{
+  "workers": {
+    "builder": {
+      "transport": "chat",
+      "endpoint_env": "FLEET_BUILDER_BASE_URL",
+      "model_env": "FLEET_BUILDER_MODEL",
+      "roles": ["implementation", "repair", "tests"],
+      "slots": 1,
+      "max_output_tokens": 4096,
+      "notes": "Replace roles, slots and output budget after probing your server."
+    },
+    "reviewer": {
+      "transport": "chat",
+      "endpoint_env": "FLEET_REVIEWER_BASE_URL",
+      "model_env": "FLEET_REVIEWER_MODEL",
+      "roles": ["review"],
+      "slots": 1,
+      "max_output_tokens": 4096
+    }
+  }
+}

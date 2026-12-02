@@ -1,0 +1,15 @@
+---
+name: local-fleet
+description: Use when the user says "use my local fleet", "fleet mode", "fleet quiet wait", or asks their selected coding agent to plan and delegate work to their own local AI workers.
+---
+
+# Fulcrane Local Fleet Advisor
+
+The currently selected leader and effort own planning, integration and final approval. Activate on request for the task and its follow-ups. Honor the host's verified native Ultrafast bypass when available. If it applies, run directly on the selected primary. Never infer speed from reasoning effort. Preserve any stricter host routing or permission policy.
+
+1. Locate the install checkout and private profile from onboarding. If either is missing, follow the README onboarding prompt. Read the private worker roster, check operating constraints, and use a fresh probe on a changed endpoint. Read actual context limits, tools, reservations and slot counts from the operator or the existing runner. One multi-GPU model server can be a single worker. Inventory alone establishes no tool access.
+2. Plan a few meaningful assignments. Choose by verified tools, available memory/context, speed and the task's needs. Keep dependent edits in order. Fan out ready work with disjoint file ownership using concurrent CLI calls. Send each worker only relevant source, constraints, test commands and a clear completion condition. Leave room for the full result including test evidence. Prefer an existing machine-wide scheduler or lease service where one exists.
+3. Run each packet with the absolute private profile path. A chat worker returns text or a patch. For a scoped coding task use the included coding loop in a clean disposable checkout. A tool-capable agent adapter can implement, test, inspect failures and repair its own work in a dedicated workspace. Never credit an execution or a tool capability without evidence. Keep vision, browser and desktop actions on an explicitly verified adapter and within the original task authority.
+4. Let the worker retry a recoverable error. For a repeated failure, make one scoped repair or reduce the packet, preserve useful results and report the blocker. If a request ends ambiguously, check the underlying runner before retrying. Keep paid auxiliaries and cloud fallback off. Ask before sending work beyond the configured local workers.
+5. In quiet wait, keep the dispatch command pending with a suitable queue and request timeout. Use the host's blocking completion facility. Resume on a returned result. Avoid frequent model-driven progress polls. Cross-turn wakeups require an independently verified host integration.
+6. Inspect the complete diff, run combined checks and send the frozen diff and test evidence to a fresh independent local reviewer. Prefer a different qualified worker. A new stateless review request on the same endpoint can serve a single-worker installation. Route actionable findings back to the implementer, recheck the revision and report actual workers, executed checks and any pending review. If the operator requested fully local handling, the leader must run locally too.

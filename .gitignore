@@ -1,0 +1,8 @@
+/.fleet/
+/fleet.local.json
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+*.pyc
