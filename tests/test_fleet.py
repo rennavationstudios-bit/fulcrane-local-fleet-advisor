@@ -159,7 +159,7 @@ class FleetTests(unittest.TestCase):
         self.assertEqual(self.finish(self.start("probe", "agent"))["action"], "probe")
         self.assertEqual(self.finish(self.dispatch("agent"))["task"], "Return a status.")
 
-    def test_coding_worker_repairs_and_returns_applicable_patch(self):
+    def source_repo(self):
         repo = self.directory / "source"
         repo.mkdir()
         def git(*args):
@@ -170,6 +170,10 @@ class FleetTests(unittest.TestCase):
         git("add", "value.py")
         git("-c", "user.name=Test", "-c", "user.email=test@example.invalid",
             "-c", "commit.gpgsign=false", "commit", "-qm", "fixture")
+        return repo, target
+
+    def test_coding_worker_repairs_and_returns_applicable_patch(self):
+        repo, target = self.source_repo()
         self.server.replies = [(json.dumps({"content": f"value = {n}\n"}), "stop") for n in (1, 2)]
         output = self.directory / "change.patch"
         args = ("--worker", "one", "--repo", str(repo), "--file", "value.py", "--task", "Use two",
@@ -179,8 +183,20 @@ class FleetTests(unittest.TestCase):
         self.assertEqual(result["attempts"], 2)
         self.assertEqual(result["exit_code"], 0)
         self.assertEqual(target.read_bytes(), b"value = 0\n")
-        git("apply", "--check", str(output))
+        subprocess.run(["git", "apply", "--check", str(output)], cwd=repo, check=True)
         self.assertEqual(self.server.calls, 2)
+
+    def test_check_rewriting_target_rejects_patch(self):
+        repo, target = self.source_repo()
+        self.server.replies = [(json.dumps({"content": "value = 2\n"}), "stop")]
+        output = self.directory / "change.patch"
+        process = self.start("--worker", "one", "--repo", str(repo), "--file", "value.py",
+                             "--task", "Use two", "--patch", str(output), "--check",
+                             sys.executable, "-c", "open('value.py','w').write('value = 3')",
+                             script="coding.py")
+        self.assertIn("check changed the candidate", self.finish(process, 1))
+        self.assertFalse(output.exists())
+        self.assertEqual(target.read_bytes(), b"value = 0\n")
 
     def test_multiple_identical_gpus(self):
         with patch.object(discover, "output", return_value="Test GPU, 120, 100\nTest GPU, 120, 90"):

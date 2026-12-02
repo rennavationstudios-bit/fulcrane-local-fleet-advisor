@@ -101,6 +101,10 @@ def solve(args):
                     log.seek(max(0, log.tell() - 6000))
                     tail = log.read().decode("utf-8", errors="replace")
                 if not result.returncode:
+                    verified = git(clone, "--literal-pathspecs", "diff", "--no-ext-diff", "--no-color",
+                                   "--binary", "--", args.file)
+                    if target.is_symlink() or not target.is_file() or target.read_bytes() != proposed.encode("utf-8") or verified != patch:
+                        raise FleetError("The check changed the candidate file. No patch was accepted.")
                     with args.patch.open("xb") as destination:
                         destination.write(patch)
                     return {"worker": args.worker, "base": revision, "file": args.file,
